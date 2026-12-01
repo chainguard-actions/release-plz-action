@@ -109,7 +109,7 @@ runs:
             --no-confirm
     - name: Configure git user from GitHub token
       if: ${{ (inputs.forge || inputs.backend || 'github') == 'github' }}
-      uses: chainguard-actions/release-plz-git-config@081d60b0340f5100688c56a83640d16c8310c372
+      uses: chainguard-actions/release-plz-git-config@02d0b8255ffd6877f9bdb0825ae7f8b08f88137f
     - name: Run release-plz
       id: release-plz
       shell: bash
