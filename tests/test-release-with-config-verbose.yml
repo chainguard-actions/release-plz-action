@@ -1,0 +1,65 @@
+name: Test release with custom config and verbose
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # The action (and release-plz/git-config) read GITHUB_TOKEN from the env,
+      # just as a real workflow must provide it. Use the harness-injected token.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN || github.token }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+      - name: Ensure GitHub CLI (used by release-plz/git-config, preinstalled on hosted runners)
+        run: |
+          if ! command -v gh >/dev/null 2>&1; then
+            case "$(uname -m)" in
+              aarch64|arm64) GH_ARCH=arm64 ;;
+              *) GH_ARCH=amd64 ;;
+            esac
+            GH_VERSION=2.63.2
+            curl -sSfL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${GH_ARCH}.tar.gz" -o /tmp/gh.tar.gz
+            mkdir -p /tmp/gh-cli
+            tar -xzf /tmp/gh.tar.gz -C /tmp/gh-cli --strip-components=1
+            mkdir -p "$HOME/.local/gh-bin"
+            cp /tmp/gh-cli/bin/gh "$HOME/.local/gh-bin/gh"
+            chmod +x "$HOME/.local/gh-bin/gh"
+            echo "$HOME/.local/gh-bin" >> "$GITHUB_PATH"
+            "$HOME/.local/gh-bin/gh" --version
+          fi
+      - name: Ensure Rust toolchain and git remote
+        run: |
+          if ! command -v cargo >/dev/null 2>&1 && [ ! -x "$HOME/.cargo/bin/cargo" ]; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup-init.sh
+            sh /tmp/rustup-init.sh -y --profile minimal
+          fi
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          git remote set-url origin https://github.com/release-plz/action 2>/dev/null || \
+            git remote add origin https://github.com/release-plz/action
+      - id: action
+        uses: .
+        with:
+          command: release
+          dry_run: "true"
+          verbose: "true"
+          config: tests/fixtures/release-plz.toml
+          manifest_path: tests/fixtures/sample-crate/Cargo.toml
+      - name: Assert release outputs
+        env:
+          RELEASES: ${{ steps.action.outputs.releases }}
+          RELEASES_CREATED: ${{ steps.action.outputs.releases_created }}
+        run: |
+          echo "releases: $RELEASES"
+          echo "releases_created: $RELEASES_CREATED"
+          if [ "$RELEASES_CREATED" != "false" ]; then
+            echo "FAIL: expected releases_created=false"
+            exit 1
+          fi
+          if ! echo "$RELEASES" | jq -e 'type == "array" and length == 0' >/dev/null; then
+            echo "FAIL: expected releases to be an empty JSON array"
+            exit 1
+          fi
+          echo "PASS"
