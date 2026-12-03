@@ -87,7 +87,7 @@ runs:
     # Install cargo-semver-checks with install-action instead of cargo-binstall
     # to avoid checking crates-io
     - name: Install cargo-semver-checks
-      uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+      uses: chainguard-actions/taiki-e-install-action@1e116cb4fc82ba7c54f05bc681608755375831a2 # v2.90.12
       with:
         tool: cargo-semver-checks@0.52
     - name: Install cargo-binstall
@@ -109,7 +109,7 @@ runs:
             --no-confirm
     - name: Configure git user from GitHub token
       if: ${{ (inputs.forge || inputs.backend || 'github') == 'github' }}
-      uses: release-plz/git-config@59144859caf016f8b817a2ac9b051578729173c4
+      uses: chainguard-actions/release-plz-git-config@02d0b8255ffd6877f9bdb0825ae7f8b08f88137f
     - name: Run release-plz
       id: release-plz
       shell: bash
