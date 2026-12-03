@@ -28,6 +28,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v0.5.146 | [`v0.5.146`](https://github.com/chainguard-actions/release-plz-action/tree/v0.5.146) | [`b2baf30`](https://github.com/release-plz/action/commit/b2baf303c463c223526d52a8a91b0777f052cf3f) | [`HARDENING.md`](https://github.com/chainguard-actions/release-plz-action/blob/v0.5.146/HARDENING.md) |
 | v0.5.147 | [`v0.5.147`](https://github.com/chainguard-actions/release-plz-action/tree/v0.5.147) | [`f67a7e7`](https://github.com/release-plz/action/commit/f67a7e724bdad4a0f6875f186060a0ca2770d76c) | [`HARDENING.md`](https://github.com/chainguard-actions/release-plz-action/blob/v0.5.147/HARDENING.md) |
 | v0.5.148 | [`v0.5.148`](https://github.com/chainguard-actions/release-plz-action/tree/v0.5.148) | [`66b324f`](https://github.com/release-plz/action/commit/66b324fd6c72d05d2a08568492ecdd62bfb8a62b) | [`HARDENING.md`](https://github.com/chainguard-actions/release-plz-action/blob/v0.5.148/HARDENING.md) |
+| v0.5.149 | [`v0.5.149`](https://github.com/chainguard-actions/release-plz-action/tree/v0.5.149) | [`9e6a522`](https://github.com/release-plz/action/commit/9e6a522cd311cdbedafbbb111a9aa82d2f97f90b) | [`HARDENING.md`](https://github.com/chainguard-actions/release-plz-action/blob/v0.5.149/HARDENING.md) |
 
 ## Privacy
 
