@@ -204,7 +204,8 @@ runs:
                 -o json)
             echo "release_pr_output: $release_pr_output"
             prs=$(echo "$release_pr_output" | jq -c .prs)
-            echo "prs=$prs" >> "$GITHUB_OUTPUT"
+            safe_prs=$(printf '%s' "$prs" | tr -d '\n\r')
+            echo "prs=$safe_prs" >> "$GITHUB_OUTPUT"
             prs_length=$(echo "$prs" | jq 'length')
             if [ "$prs_length" != "0" ]; then
                 prs_created=true
@@ -213,7 +214,8 @@ runs:
                 prs_created=false
                 first_pr="{}"
             fi
-            echo "pr=$first_pr" >> "$GITHUB_OUTPUT"
+            safe_first_pr=$(printf '%s' "$first_pr" | tr -d '\n\r')
+            echo "pr=$safe_first_pr" >> "$GITHUB_OUTPUT"
             echo "prs_created=$prs_created" >> "$GITHUB_OUTPUT"
         fi
 
@@ -231,8 +233,9 @@ runs:
                 "${DRY_RUN[@]}"\
                 -o json)
             echo "release_output: $release_output"
-            releases=$(echo $release_output | jq -c .releases)
-            echo "releases=$releases" >> "$GITHUB_OUTPUT"
+            releases=$(echo "$release_output" | jq -c .releases)
+            safe_releases=$(printf '%s' "$releases" | tr -d '\n\r')
+            echo "releases=$safe_releases" >> "$GITHUB_OUTPUT"
             releases_length=$(echo "$releases" | jq 'length')
             if [ "$releases_length" != "0" ]; then
                 releases_created=true
